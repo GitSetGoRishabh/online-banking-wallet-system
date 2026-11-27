@@ -1,0 +1,21 @@
+<div class="table-box">
+  <table>
+    <thead><tr><th scope="col">Date (IST)</th><th scope="col">Transaction</th><th scope="col">Amount</th><th scope="col">Status</th><th scope="col">Reference</th></tr></thead>
+    <tbody>
+      <c:forEach var="t" items="${transactions}">
+        <tr>
+          <td><fmt:formatDate value="${t.created_at}" pattern="dd MMM yyyy, HH:mm" timeZone="Asia/Kolkata"/></td>
+          <td>
+            <strong>${t.kind == 'DEMO_CREDIT' ? 'Opening credit' : 'Transfer'}</strong>
+            <br><small><c:out value="${t.source}" default="Demo balance"/> → <c:out value="${t.destination}"/></small>
+          </td>
+          <td>₹<fmt:formatNumber value="${t.amount}" minFractionDigits="2" maxFractionDigits="2"/></td>
+          <td><span class="status ${t.status == 'COMPLETED' ? 'good' : 'bad'}"><c:out value="${t.status}"/></span>
+            <c:if test="${t.status == 'FAILED'}"><br><small><c:out value="${t.note}"/></small></c:if></td>
+          <td><code><c:out value="${t.reference_code}"/></code></td>
+        </tr>
+      </c:forEach>
+      <c:if test="${empty transactions}"><tr><td colspan="5">No transactions on this page.</td></tr></c:if>
+    </tbody>
+  </table>
+</div>

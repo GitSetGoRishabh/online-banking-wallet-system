@@ -1,0 +1,5 @@
+<nav class="actions pages" aria-label="Pagination">
+  <c:if test="${page > 0}"><a class="button quiet small" href="?page=${page - 1}">Previous</a></c:if>
+  <span>Page ${page + 1}</span>
+  <c:if test="${hasNext}"><a class="button quiet small" href="?page=${page + 1}">Next</a></c:if>
+</nav>
